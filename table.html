@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Team Directory Table</title>
+  <style>
+    :root {
+      --bg: #0f172a;          /* slate-900 */
+      --panel: #111827;       /* gray-900 */
+      --text: #e5e7eb;        /* gray-200 */
+      --muted: #9ca3af;       /* gray-400 */
+      --brand: #22c55e;       /* green-500 */
+      --row: #0b1224;         /* darker row */
+      --row-alt: #0d142a;     /* alternate row */
+      --hover: #0f1a36;       /* hover color */
+      --border: #1f2937;      /* gray-800 */
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(1000px 600px at 20% -20%, rgba(34,197,94,0.25), transparent 40%),
+                  radial-gradient(900px 500px at 120% 10%, rgba(34,197,94,0.18), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      line-height: 1.45;
+    }
+
+    .wrap {
+      max-width: 1000px;
+      margin: 48px auto;
+      padding: 0 16px;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.25rem, 1.5vw + 1rem, 2rem);
+      font-weight: 700;
+    }
+
+    p.lead {
+      margin: 0 0 24px;
+      color: var(--muted);
+    }
+
+    .table-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.04);
+      overflow: hidden;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate; /* needed for border radius on table */
+      border-spacing: 0;
+      min-width: 640px; /* allow horizontal scroll on small screens */
+      /* 2px border with different colors on each side */
+      border-top: 2px solid #ef4444;   /* red - top */
+      border-right: 2px solid #22c55e; /* green - right */
+      border-bottom: 2px solid #3b82f6;/* blue - bottom */
+      border-left: 2px solid #a855f7;  /* purple - left */
+      border-radius: 12px;             /* rounded corners */
+      background-clip: padding-box;
+    }
+
+    caption {
+      caption-side: top;
+      text-align: left;
+      padding: 16px 20px;
+      font-weight: 600;
+      color: var(--text);
+      background: rgba(255,255,255,0.03);
+      border-bottom: 1px solid var(--border);
+    }
+
+    thead th {
+      text-align: left;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: rgba(255,255,255,0.02);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(6px);
+    }
+
+    tbody tr {
+      background: var(--row);
+      transition: background-color 160ms ease;
+    }
+
+    tbody tr:nth-child(even) { background: var(--row-alt); }
+    tbody tr:hover { background: var(--hover); }
+
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      background: rgba(34,197,94,0.12);
+      color: #86efac; /* green-300 */
+      border: 1px solid rgba(34,197,94,0.3);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand);
+      box-shadow: 0 0 10px rgba(34,197,94,0.8);
+    }
+
+    .email { color: #93c5fd; }
+
+    .actions {
+      display: inline-flex;
+      gap: 10px;
+    }
+
+    .btn-link {
+      color: #a5b4fc; /* indigo-300 */
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(165,180,252,0.5);
+      padding-bottom: 1px;
+    }
+
+    .btn-link:hover { color: #c4b5fd; }
+
+    /* small screens */
+    @media (max-width: 520px) {
+      td:nth-child(3) { /* Email */
+        max-width: 220px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Team Directory</h1>
+    <p class="lead">A simple, responsive HTML table with caption, sticky header, zebra stripes, and hover states.</p>
+
+    <div class="table-card">
+      <div class="table-scroll">
+        <table>
+          <caption>Active Members</caption>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Role</th>
+              <th>Email</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Neha Sharma</td>
+              <td>Product Manager</td>
+              <td class="email">neha.sharma@example.com</td>
+              <td><span class="status"><span class="status-dot"></span> Active</span></td>
+              <td>
+                <span class="actions">
+                  <a class="btn-link" href="#">View</a>
+                  <a class="btn-link" href="#">Message</a>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td>Arjun Mehta</td>
+              <td>Frontend Engineer</td>
+              <td class="email">arjun.mehta@example.com</td>
+              <td><span class="status"><span class="status-dot"></span> Active</span></td>
+              <td>
+                <span class="actions">
+                  <a class="btn-link" href="#">View</a>
+                  <a class="btn-link" href="#">Message</a>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td>Priya Iyer</td>
+              <td>UX Designer</td>
+              <td class="email">priya.iyer@example.com</td>
+              <td><span class="status"><span class="status-dot"></span> Active</span></td>
+              <td>
+                <span class="actions">
+                  <a class="btn-link" href="#">View</a>
+                  <a class="btn-link" href="#">Message</a>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td>Rohan Gupta</td>
+              <td>Backend Engineer</td>
+              <td class="email">rohan.gupta@example.com</td>
+              <td><span class="status"><span class="status-dot"></span> Active</span></td>
+              <td>
+                <span class="actions">
+                  <a class="btn-link" href="#">View</a>
+                  <a class="btn-link" href="#">Message</a>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td>Ananya Bose</td>
+              <td>Data Analyst</td>
+              <td class="email">ananya.bose@example.com</td>
+              <td><span class="status"><span class="status-dot"></span> Active</span></td>
+              <td>
+                <span class="actions">
+                  <a class="btn-link" href="#">View</a>
+                  <a class="btn-link" href="#">Message</a>
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
